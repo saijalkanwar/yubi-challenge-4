@@ -1,0 +1,16 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.coverage
+*.egg-info/
+
+# Environment and secrets
+.env
+
+# Generated at runtime (don't commit)
+data/
+output/
+.DS_Store
