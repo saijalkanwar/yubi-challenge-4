@@ -25,3 +25,7 @@ ALL_VIOLATIONS = [
     OPT_OUT_IGNORED,
     FALSE_PROMISE,
 ]
+
+# Input size limits. Anything larger is flagged for human review, never silently audited or passed.
+MAX_TURNS = 1000
+MAX_TURN_CHARS = 10_000
