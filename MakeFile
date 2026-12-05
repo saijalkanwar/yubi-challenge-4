@@ -1,0 +1,16 @@
+
+# One-command entry points. On Windows without make, run the python commands directly.
+PY ?= python
+
+.PHONY: run bench test
+
+# Build data, audit it, evaluate it and write output/dashboard.html
+run:
+	$(PY) -m src.benchmark
+
+# Full-scale run: 100,000 calls
+bench:
+	$(PY) -m src.benchmark --n 100000
+
+test:
+	$(PY) -m pytest -q
