@@ -115,7 +115,7 @@ def queue_rows(results_path, source, judgments, limit):
 
 def run(args):
     out_dir, data_dir = Path(args.out_dir), Path(args.data_dir)
-    workers = args.workers or min(os.cpu_count() or 1, 4)
+    workers = args.workers or 1
     t_all = time.perf_counter()
 
     train_path, held_path, adv_path = (data_dir / f for f in ("calls_train.jsonl", "calls_heldout.jsonl", "calls_adversarial.jsonl"))
@@ -186,8 +186,8 @@ def print_summary(report):
 
 def main(argv=None):
     p = argparse.ArgumentParser(description="Audit benchmark and dashboard")
-    p.add_argument("--n", type=int, default=20_000, help="training-wording calls (use 100000 for full scale)")
-    p.add_argument("--heldout-n", type=int, default=5_000)
+    p.add_argument("--n", type=int, default=10_000, help="training-wording calls (use 100000 for full scale)")
+    p.add_argument("--heldout-n", type=int, default=2_000)
     p.add_argument("--seed", type=int, default=42)
     p.add_argument("--workers", type=int, default=None)
     p.add_argument("--out-dir", default="output")

@@ -10,7 +10,7 @@ run:
 
 # Full-scale run: 100,000 calls
 bench:
-	$(PY) -m src.benchmark --n 100000
+	$(PY) -m src.benchmark --n 100000 --workers 4
 
 test:
 	$(PY) -m pytest -q
